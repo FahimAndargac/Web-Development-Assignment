@@ -1,46 +1,79 @@
-
+# Calculates the total earnings for one selected day
 def calculate_fees_per_day(appointments):
+
+    # Ask the user to enter a day and capitalize the first letter
     day = input("Enter day: ").capitalize()
 
+    # List of days when the salon is open
     days = ["Monday", "Tuesday", "Wednesday",
             "Thursday", "Friday", "Saturday"]
 
+    # Check if the entered day is a valid working day
     if day in days:
+
+        # Start the total earnings at zero
         total = 0
 
-        for appt in appointments:
-            if appt.get_day_of_week() == day:
+        # Go through each appointment in the appointment list
+        for appointment in appointments:
 
-                appt_type = appt.get_appt_type()
+            # Check if the appointment belongs to the selected day
+            if appointment.get_day_of_week() == day:
 
+                # Get the appointment type
+                appt_type = appointment.get_appt_type()
+
+                # Add $40 for a men's cut
                 if appt_type == 1:
                     total += 40
+
+                # Add $60 for a ladies' cut
                 elif appt_type == 2:
                     total += 60
+
+                # Add $40 for men's colouring
                 elif appt_type == 3:
                     total += 40
+
+                # Add $80 for ladies' colouring
                 elif appt_type == 4:
                     total += 80
 
-        print(f"Total fees for {day}: ${total:.2f}")
+        # Display the total earnings for the selected day
+        print(f"Total fees for {day}: ${total}")
 
+    # Display an error message if the day is invalid or the salon is closed
     else:
         print("Invalid day or salon is closed.")
 
+
+# Calculates the total earnings for the entire week
 def calculate_weekly_fees(appointments):
+
+    # Start the weekly earnings at zero
     total = 0
 
-    for appt in appointments:
+    # Go through every appointment in the appointment list
+    for appointment in appointments:
 
-        appt_type = appt.get_appt_type()
+        # Get the appointment type
+        appt_type = appointment.get_appt_type()
 
+        # Add $40 for a men's cut
         if appt_type == 1:
             total += 40
+
+        # Add $60 for a ladies' cut
         elif appt_type == 2:
             total += 60
+
+        # Add $40 for men's colouring
         elif appt_type == 3:
             total += 40
+
+        # Add $80 for ladies' colouring
         elif appt_type == 4:
             total += 80
 
-    print(f"Total weekly fees: ${total:.2f}")
+    # Display the total earnings for the entire week
+    print(f"Total weekly fees: ${total}")
